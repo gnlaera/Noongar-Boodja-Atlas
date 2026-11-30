@@ -2,7 +2,9 @@
 
 <img src="noongar-boodja-atlas.jpg" alt="Noongar Boodja Atlas artwork" width="160" align="right"/>
 
-**Release v1.0-rc6.10 · 17 November 2026**
+**AustLang national reference layer · 30 November 2026 (not yet published)**
+
+This patch restores linked AIATSIS AustLang reference points. It also fixes the missing language-group polygons when opening some group links. The original source polygons and ILUA records are unchanged. The original commit that held the earlier AustLang feature has not yet been recovered.
 
 ## Key references
 
@@ -11,6 +13,7 @@ The Atlas is a guide only. It does not decide Traditional Ownership, cultural au
 - **South West Native Title Settlement:** [About the Settlement Agreement](https://www.noongar.org.au/about-settlement-agreement), South West Aboriginal Land and Sea Council. Background on the Settlement and its six Indigenous Land Use Agreements (ILUAs).
 - **ILUA boundaries:** [Native Title (ILUA) (LGATE-067)](https://catalogue.data.wa.gov.au/dataset/native-title-ilua-lgate-067), Landgate, published on data.wa.gov.au. This is the source of the six ILUA extents and the 1,695 vertices in `noongar_iluas_official_vertices.csv`. Use of Landgate data is subject to Landgate's licence terms. Official ILUA records are held on the National Native Title Tribunal (NNTT) register.
 - **Background research:** [Atlas research notebook](https://notebook.google.com/notebook/b07170cd-9173-46c6-889b-3ad53c32249c) (Google), shared as a public link. It is a working research aid, not a published source.
+- **AustLang records:** [AIATSIS AustLang](https://aiatsis.gov.au/austlang) and record pages such as [Amangu (W12)](https://aiatsis.gov.au/austlang/language/W12). These are linked source records with reference coordinates, not a boundary dataset. The Atlas includes all 1,183 records in the supplied CSV. Of these, 841 have usable coordinates. The map groups nearby points into numbered markers at smaller scales. The remaining 342 records can be searched and opened, but not plotted.
 - **Further reading:** [Map of Indigenous Australia](https://aiatsis.gov.au/explore/map-indigenous-australia), Australian Institute of Aboriginal and Torres Strait Islander Studies (AIATSIS). A national view of the general locations of larger language, social or nation groupings. AIATSIS states that it is not exact and not suitable for native title or other land claims. **It was not used to draw any area in this Atlas**, and some names and spellings differ. The AIATSIS map may not be reproduced without permission, so the Atlas links to it only.
 
 Other sources are listed in `THIRD_PARTY_NOTICES.md` and, for each cultural reference place, in `noongar_places_candidate_register.csv`.
@@ -20,11 +23,21 @@ A single-file interactive atlas (`index.html`) for exploring **indicative** Noon
 ## Contents
 
 - **12 language-group polygons**, with 3,418 ring vertices and 3,401 connecting segments, retained from the user-supplied source shapefiles.
+- **841 AIATSIS AustLang reference points** across Australia, from all 1,183 records in the supplied `austlang.csv`. The 342 records without coordinates remain searchable. This includes Amangu (W12), Noongar (W41), and the 12 links to the original polygons. Points are not cultural boundaries.
+- The code, name, coordinates (where given), status and link for each of the 1,183 supplied records are in `austlang_reference_points.csv`. This is a reference index, not the full descriptive AustLang catalogue.
 - **98 language-name records**, with common, historical and source-map variants, including caution flags for ambiguous names.
 - Coordinate lookup, nearest mapped edge distance, on-line group candidates, nearby group boundaries, map filters, share links and CSV exports.
 - Address and postcode lookup via optional **Geoapify forward geocoding**, with user-selected candidates displayed as map markers. The key is configured and restricted to the published GitHub Pages site (see below).
 - Browser-permitted device geolocation on mobile and desktop, with an indicative reported accuracy radius, visible map centring and language-group classification.
 - Three basemaps: Geoscience Australia topographic, Esri terrain/roads and Esri satellite imagery. (WA government WMS overlays were removed in v1.0-rc6.)
+
+## What was restored in this patch
+
+- A separate **AIATSIS AustLang points** switch under **Map layers**. It is on in the **Language groups** and **All layers** quick views.
+- The **Groups** tab contains a searchable list of all 1,183 records. Search accepts names and codes, including **Amangu / W12**, **Noongar / W41** and **Nyaki Nyaki / A1**.
+- Select a marker or a record to open a short information panel with a direct link to its AIATSIS page. Every mapped polygon also links to its matching AustLang record.
+- **Language groups** is now the first-visit view. Opening a group link restores its polygon even if the user was in the ILUA-only view. Previously saved layer settings are respected.
+- The original polygons and ILUAs are unchanged. The old implementation was not available in Git history when this patch was made.
 
 ## New in version 4
 
@@ -56,7 +69,7 @@ A single-file interactive atlas (`index.html`) for exploring **indicative** Noon
 ## Installation and GitHub Pages
 
 1. Create a **public repository** in your GitHub account (for example, `Noongar-Boodja-Atlas`).
-2. Place this ZIP's `index.html`, `README.md`, `LICENSE.md` and `THIRD_PARTY_NOTICES.md` in the repository root.
+2. Place this ZIP's files in the repository root. Keep `index.html`, `austlang_reference_points.csv`, `README.md`, `LICENSE.md` and `THIRD_PARTY_NOTICES.md` together.
 3. In the repository's **Settings → Pages**, configure **Deploy from a branch**, choosing `main` and `/ (root)`.
 4. Open the published URL, normally `https://<username>.github.io/<repository>/`, and test online basemaps and address search on desktop and mobile.
 5. Keep the source attributions and licence documents alongside the HTML.
@@ -72,6 +85,10 @@ The embedded geographic calculations and vector fallback work without an externa
 - Public third-party basemaps, library scripts and WMS services retain their own terms.
 
 See `LICENSE.md` and `THIRD_PARTY_NOTICES.md`. The custom additional permission should be reviewed before public release.
+
+## Tests for the AustLang restoration
+
+Run `node tests/test_austlang.js` from the repository root. The script checks all 1,183 records, 841 plotted points, searches, record links, shared URLs, saved settings and the map layers. It does not need external packages. The tests use a simulated page and map objects. They do not replace a live browser check of map tiles, map clicks or the AIATSIS website.
 
 ## QA and remaining checks
 
