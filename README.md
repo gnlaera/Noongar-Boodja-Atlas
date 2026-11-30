@@ -4,7 +4,21 @@
 
 **AustLang national reference layer · 30 November 2026 (not yet published)**
 
-This patch restores linked AIATSIS AustLang reference points. It also fixes the missing language-group polygons when opening some group links. The original source polygons and ILUA records are unchanged. The original commit that held the earlier AustLang feature has not yet been recovered.
+**Current release:** v1.1.2 (30 November 2026).
+
+### New in v1.1.2: language codes on map points
+
+- Each single AustLang map point now shows its code. For example, Wiilman is **W7**.
+- Longer codes, such as **Y132.1**, use a larger circle so the full code fits.
+- Numbered circles still show groups of nearby points. Select a number to zoom in.
+- The same code labels work on the online map and the offline map. The Layers key and Groups list also show codes.
+- No place, boundary, language record, coordinate or ILUA data has changed.
+
+See `RELEASE_NOTES.md` and `PUBLISHING_CHECKLIST.md` for the release checks and publication steps.
+
+---
+
+The Atlas includes linked AIATSIS AustLang reference points. It also fixes a problem that hid some language-group polygons when people opened shared links. The original source polygons and ILUA records are unchanged. The original commit that held the earlier AustLang feature has not yet been recovered.
 
 ## Key references
 
