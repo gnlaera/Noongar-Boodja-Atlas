@@ -1,220 +1,150 @@
-# Noongar Boodja | Geographic & Language Atlas
+# Noongar Boodja Atlas
 
 <img src="noongar-boodja-atlas.jpg" alt="Noongar Boodja Atlas artwork" width="160" align="right"/>
 
-**AustLang national reference layer · 30 November 2026 (not yet published)**
+**An interactive map of Noongar language areas, places, history and connections to Country.**
 
-**Current release:** v1.1.2 (30 November 2026).
+**Version:** 1.3.0, 1 December 2026  
+**Status:** Tested review copy. This package has not been published to GitHub Pages.
 
-### New in v1.1.2: language codes on map points
+The Atlas brings together maps, place names and public stories about Noongar Boodja in south-west Western Australia. You can explore language areas, the six South West Native Title Settlement agreement areas, and places with cultural or historical connections. You can also search a national index of Aboriginal and Torres Strait Islander languages.
 
-- Each single AustLang map point now shows its code. For example, Wiilman is **W7**.
-- Longer codes, such as **Y132.1**, use a larger circle so the full code fits.
-- Numbered circles still show groups of nearby points. Select a number to zoom in.
-- The same code labels work on the online map and the offline map. The Layers key and Groups list also show codes.
-- No place, boundary, language record, coordinate or ILUA data has changed.
+The Atlas is a guide for learning and exploring. It does not determine Traditional Ownership, cultural authority, native title, heritage status or who can speak for Country. Its language-area maps are indicative. Its cultural place markers are public reference points, not exact cultural-site locations.
 
-See `RELEASE_NOTES.md` and `PUBLISHING_CHECKLIST.md` for the release checks and publication steps.
+## What you can explore
 
----
+### Cultural places and stories
 
-The Atlas includes linked AIATSIS AustLang reference points. It also fixes a problem that hid some language-group polygons when people opened shared links. The original source polygons and ILUA records are unchanged. The original commit that held the earlier AustLang feature has not yet been recovered.
+The **Cultural places** view brings together **246 stories** about places, histories, landscapes and living culture. Wagyl stories sit alongside the other stories. There is no separate Wagyl layer.
 
-## Key references
+- **197 stories** open at a location on the map. They use **189 distinct reference points**, as some stories share a place.
+- **49 wider stories** do not have their own marker. Each one links to relevant mapped places through **Explore connected places and stories**.
+- The directory lets you browse and search all 246 stories. Stories show a short explanation and links to public sources.
 
-The Atlas is a guide only. It does not decide Traditional Ownership, cultural authority, native title, Aboriginal heritage status, legal boundaries or who can speak for Country. It draws on these main references:
+A marker helps you find a place or understand the setting of a story. It might show a town, public path, visitor area or a broad landscape. It is **not** a surveyed heritage site, a cultural boundary or a precise location for a burial or ceremony.
 
-- **South West Native Title Settlement:** [About the Settlement Agreement](https://www.noongar.org.au/about-settlement-agreement), South West Aboriginal Land and Sea Council. Background on the Settlement and its six Indigenous Land Use Agreements (ILUAs).
-- **ILUA boundaries:** [Native Title (ILUA) (LGATE-067)](https://catalogue.data.wa.gov.au/dataset/native-title-ilua-lgate-067), Landgate, published on data.wa.gov.au. This is the source of the six ILUA extents and the 1,695 vertices in `noongar_iluas_official_vertices.csv`. Use of Landgate data is subject to Landgate's licence terms. Official ILUA records are held on the National Native Title Tribunal (NNTT) register.
-- **Background research:** [Atlas research notebook](https://notebook.google.com/notebook/b07170cd-9173-46c6-889b-3ad53c32249c) (Google), shared as a public link. It is a working research aid, not a published source.
-- **AustLang records:** [AIATSIS AustLang](https://aiatsis.gov.au/austlang) and record pages such as [Amangu (W12)](https://aiatsis.gov.au/austlang/language/W12). These are linked source records with reference coordinates, not a boundary dataset. The Atlas includes all 1,183 records in the supplied CSV. Of these, 841 have usable coordinates. The map groups nearby points into numbered markers at smaller scales. The remaining 342 records can be searched and opened, but not plotted.
-- **Further reading:** [Map of Indigenous Australia](https://aiatsis.gov.au/explore/map-indigenous-australia), Australian Institute of Aboriginal and Torres Strait Islander Studies (AIATSIS). A national view of the general locations of larger language, social or nation groupings. AIATSIS states that it is not exact and not suitable for native title or other land claims. **It was not used to draw any area in this Atlas**, and some names and spellings differ. The AIATSIS map may not be reproduced without permission, so the Atlas links to it only.
+### Language areas
 
-Other sources are listed in `THIRD_PARTY_NOTICES.md` and, for each cultural reference place, in `noongar_places_candidate_register.csv`.
+The Atlas shows **12 indicative Noongar language-group areas** from the supplied mapping data. It also includes **98 language-name records**, covering spelling variants and historical names.
 
-A single-file interactive atlas (`index.html`) for exploring **indicative** Noongar language-group geography in south-western Western Australia. The Atlas is a geographic reference, not a legal or cultural determination of Traditional Ownership, native title, language authority, or Aboriginal heritage status.
+You can select a point on the map to see which mapped area it falls within. The Atlas also shows nearby mapped boundaries. These results are only estimates based on the source map. They cannot tell you who holds cultural authority for a place.
 
-## Contents
+### South West Native Title Settlement areas
 
-- **12 language-group polygons**, with 3,418 ring vertices and 3,401 connecting segments, retained from the user-supplied source shapefiles.
-- **841 AIATSIS AustLang reference points** across Australia, from all 1,183 records in the supplied `austlang.csv`. The 342 records without coordinates remain searchable. This includes Amangu (W12), Noongar (W41), and the 12 links to the original polygons. Points are not cultural boundaries.
-- The code, name, coordinates (where given), status and link for each of the 1,183 supplied records are in `austlang_reference_points.csv`. This is a reference index, not the full descriptive AustLang catalogue.
-- **98 language-name records**, with common, historical and source-map variants, including caution flags for ambiguous names.
-- Coordinate lookup, nearest mapped edge distance, on-line group candidates, nearby group boundaries, map filters, share links and CSV exports.
-- Address and postcode lookup via optional **Geoapify forward geocoding**, with user-selected candidates displayed as map markers. The key is configured and restricted to the published GitHub Pages site (see below).
-- Browser-permitted device geolocation on mobile and desktop, with an indicative reported accuracy radius, visible map centring and language-group classification.
-- Three basemaps: Geoscience Australia topographic, Esri terrain/roads and Esri satellite imagery. (WA government WMS overlays were removed in v1.0-rc6.)
+The **ILUAs** view shows the six Indigenous Land Use Agreement areas under the South West Native Title Settlement. These are different from the indicative language-group areas. The six agreement boundaries come from Landgate's published dataset. The Atlas retains all **1,695 boundary vertices** in the source file.
 
-## What was restored in this patch
+### AustLang language records
 
-- A separate **AIATSIS AustLang points** switch under **Map layers**. It is on in the **Language groups** and **All layers** quick views.
-- The **Groups** tab contains a searchable list of all 1,183 records. Search accepts names and codes, including **Amangu / W12**, **Noongar / W41** and **Nyaki Nyaki / A1**.
-- Select a marker or a record to open a short information panel with a direct link to its AIATSIS page. Every mapped polygon also links to its matching AustLang record.
-- **Language groups** is now the first-visit view. Opening a group link restores its polygon even if the user was in the ILUA-only view. Previously saved layer settings are respected.
-- The original polygons and ILUAs are unchanged. The old implementation was not available in Git history when this patch was made.
+The Atlas includes **1,183 records** from the supplied Australian Institute of Aboriginal and Torres Strait Islander Studies (AIATSIS) AustLang index.
 
-## New in version 4
+- **841 records** have coordinates and appear as map points.
+- **342 records** have no usable coordinates. You can still find them by name or code.
+- Individual map points show their AustLang code, such as **W7**. When you zoom out, nearby points are grouped into numbered circles.
 
-- **Unified search:** The existing search box continues to find all embedded places, Noongar group names/aliases and decimal GPS coordinates without any external service. It also offers an explicit **Find address or postcode** action for online searches. The external query is sent only on user submission, not at every keystroke.
-- **Real addresses and postcodes:** Configured Geoapify returns selectable matches for street addresses, suburbs and postcodes within the atlas's south-west WA geographic scope. Postcode results are identified as **area reference points**, not property coordinates. Results are run through the atlas's existing polygon and mapped-boundary calculations.
-- **Device location:** Tap **GPS / Use my location** on phone or desktop. The browser asks permission, recentres the map and shows the reported accuracy radius as a circle. Desktop accuracy may be coarse if derived from network/Wi-Fi signals. The device's coordinates are not transmitted to the external geocoder.
-- **Map framing:** Existing bottom-sheet-aware placement is retained. The GPS precision automatically selects a suitable zoom level.
-- **Privacy and resilience:** Address queries are third-party requests, with the provider identified in About. Embedded places, language groups, map-click lookup and GPS continue to work when no geocoding key is configured or the provider is unavailable.
+An AustLang point is a language reference location. It is not a language boundary or a statement about Traditional Ownership.
 
-### Address and postcode search (configured from v1.0-rc6.7)
+### Other map tools
 
-- `index.html` contains the Atlas's Geoapify browser key (`GEOAPIFY_KEY`). A browser key is always visible in a public web page, so it is protected by restrictions, not secrecy.
-- In the Geoapify dashboard the key is restricted to the origin `https://gnlaera.github.io` and the Atlas referrer URLs under `https://gnlaera.github.io/Noongar-Boodja-Atlas/`. Requests from any other site are refused.
-- Because of this, **address search does not work when `index.html` is opened from a local folder or another website**. The Atlas then shows a short message; places, language groups, coordinates and GPS still work.
-- If the repository or GitHub account name changes, update the allowed origin and referrers in Geoapify first. If the key is ever misused, create a new restricted key and replace it in `index.html`.
-- Check usage and quota occasionally in the Geoapify dashboard. Keep Geoapify and OpenStreetMap attribution visible.
+The Atlas also includes **426 place records** in total. This number covers towns, natural features, landmarks and cultural reference places. It is not the number of cultural stories or cultural sites.
 
-## Previously added in version 3
+You can search for places, language names, AustLang codes and coordinates. Other tools let you:
 
-- **Mobile map-first layout:** draggable, keyboard-accessible bottom explorer with collapsed, preview and expanded positions; optional Map Only mode.
-- **Readable result preview:** selected place, mapped group, edge classification and nearest mapped edge without opening all metadata.
-- **Improved boundary interpretation:** proximity only to the containing polygon’s edge is labelled **near outer edge**, not automatically **near another language group**. Multiple mapped-line candidates continue to be returned at group borders or junctions.
-- **No overlapping mobile zoom/coordinates:** zoom controls are moved to the upper right, while coordinates appear temporarily after selections, away from the zoom stack and mobile sheet.
-- **Simpler navigation:** a persistent mobile search entry point, compact legend, reduced permanent disclaimers, collapsible panels, keyboard and swipe control, and an action menu for reset, sharing and Map Only.
-- **Map-aware positioning:** selected coordinates are centred in the visible, unobscured map area when the bottom sheet is open.
-- **Display preferences** (basemap, embedded-layer visibility, category filters and opacity values) are stored in the browser's local storage when available. GPS location and search history are not persisted by this preference feature; the user can intentionally copy a share URL containing selected coordinates.
-- Larger important mobile touch targets, clearer metadata contrast and a visible clear-search button.
+- choose a map background and adjust visible layers;
+- use your device location, if you give the browser permission;
+- look up an address or postcode using Geoapify when online;
+- share a map view or selected place; and
+- export selected geographic results as CSV files.
 
-## Installation and GitHub Pages
+The Atlas works on desktop and mobile. It also has a simpler built-in map for use when online mapping services are unavailable. This fallback does not provide every feature of the full online map.
 
-1. Create a **public repository** in your GitHub account (for example, `Noongar-Boodja-Atlas`).
-2. Place this ZIP's files in the repository root. Keep `index.html`, `austlang_reference_points.csv`, `README.md`, `LICENSE.md` and `THIRD_PARTY_NOTICES.md` together.
-3. In the repository's **Settings → Pages**, configure **Deploy from a branch**, choosing `main` and `/ (root)`.
-4. Open the published URL, normally `https://<username>.github.io/<repository>/`, and test online basemaps and address search on desktop and mobile.
-5. Keep the source attributions and licence documents alongside the HTML.
+## What changed in v1.3.0
 
-The embedded geographic calculations and vector fallback work without an external GIS backend, but Leaflet is currently loaded through a CDN. The satellite, terrain and other online map layers require an internet connection. The Atlas is **not** guaranteed to be completely offline-capable.
+This update brings the approved cultural research onto the map.
 
-## Licence and cultural-use conditions
+The second location-review batch added **92 reviewed entries**. Of these, **86 received new public reference markers**. Four use markers already in the Atlas. Two share new markers with another story. The place catalogue grew from **340 to 426 records**.
 
-- Atlas-owned original code is offered for noncommercial use under **PolyForm Noncommercial 1.0.0**.
-- Atlas-owned original text and copyright-protected compilations are offered under **CC BY-NC 4.0**.
-- A separate **Indigenous-controlled organisation permission** is proposed to allow eligible Aboriginal and Torres Strait Islander organisations to use, adapt and redistribute Atlas-owned material, including for their own revenue-generating activities.
-- The maintainer confirms permission to **redistribute the original shapefile layer**, but the original rights holder, attribution requirements and any downstream sublicensing/commercial reuse permissions still need to be documented. The Atlas cannot grant rights that its operator does not control.
-- Public third-party basemaps, library scripts and WMS services retain their own terms.
+All **49 wider stories** now link to relevant mapped stories. Those links also work in the other direction. Selecting a cultural story from search reveals its map location, even if the current map view had hidden the Cultural places layer.
 
-See `LICENSE.md` and `THIRD_PARTY_NOTICES.md`. The custom additional permission should be reviewed before public release.
+The approved text and public source links for all **246 stories** were kept as supplied. The original 12 language polygons, six settlement boundaries and 1,183 AustLang records were also kept unchanged.
 
-## Tests for the AustLang restoration
+For the full change history, see [RELEASE_NOTES.md](RELEASE_NOTES.md). For release-specific checks, see [QA_REPORT.md](QA_REPORT.md).
 
-Run `node tests/test_austlang.js` from the repository root. The script checks all 1,183 records, 841 plotted points, searches, record links, shared URLs, saved settings and the map layers. It does not need external packages. The tests use a simulated page and map objects. They do not replace a live browser check of map tiles, map clicks or the AIATSIS website.
+## How to use the Atlas
 
-## QA and remaining checks
+Open `index.html` in a browser. Start with **Language groups**, **ILUAs** or **Cultural places** at the top of the map. You can also use the search box or open the list of places and stories.
 
-- The HTML's polygons, places and aliases were checked as **byte-for-byte equivalent JSON records** to the previously delivered Atlas version.
-- Spatial tests include Perth, Bunbury, a two-group border, a three-group junction, and **110 additional independent random point-in-polygon tests** against the original shapefile geometry.
-- Headless-browser checks cover desktop and multiple mobile viewport sizes (including 320, 375, 390 and 515 CSS px), bottom-sheet states, visible primary results, tooltip/coordinate positioning, panel collapse, basic search and offline vector mode.
-- The **Leaflet application hooks**, including the GPS accuracy circle, were tested using a simulated Leaflet environment; this is **not** a substitute for full live browser testing against actual online Geoscience Australia, Esri or WA WMS endpoints. Those remain outstanding before publication.
+Select a place to read its description and open its source links. Extra coordinates and map calculations are kept under **Map and location details**. For a wider story without its own marker, follow **Explore connected places and stories** to find related locations.
 
-The site has **not** been published to any GitHub account by this package.
+The full map needs an internet connection for Leaflet and the online map backgrounds. The built-in fallback map can still show embedded places and language areas without those external services. The Atlas is **not fully offline**.
 
-## v1.0-rc6 stabilisation and consolidation
+Address and postcode lookup uses Geoapify. Your search text is sent to that service only when you choose the online lookup. Device location uses the browser's permission prompt. The Atlas does not save GPS locations as part of its display preferences. A shared link can contain coordinates if you choose to share a selected point.
 
-This release keeps the single-file `index.html` deployment model while reorganising the file with clearer section comments and consolidated defaults.
+The Geoapify browser key is restricted to the existing GitHub Pages address, `https://gnlaera.github.io/Noongar-Boodja-Atlas/`. Address search may not work from a local copy or a review website on another address. The other built-in search tools do not depend on Geoapify.
 
-Key changes:
+## Reviewing or hosting the Atlas
 
-- 36 public-source places are integrated into the normal Locations catalogue under `Cultural reference place`.
-- All 36 are displayed and searchable by display name, alternate name, category and place type.
-- Selecting a cultural reference place shows its public source, publisher, coordinate quality and limitation.
-- The public points are orientation references, not Aboriginal heritage-site boundaries and not determinations of cultural authority.
-- Basemap opacity defaults to 100%, language-group fill to 22%, language-group boundaries to 70%, ILUA boundaries to 80%, labels to 100%, and location markers to 85%.
-- Language-group and ILUA labels use opaque text boxes. From v1.0-rc6.5 they are styled differently: see the v1.0-rc6.5 notes below.
-- Government Web Map Service overlays and selectors are removed.
-- Keyboard focus indicators and an accessible map-region label are included.
+Keep `index.html`, the artwork, CSV files and the licence documents in the same relative folders. You can open `index.html` locally to review the built-in map. Some online services will not work from a local file.
 
-### v1.0-rc6.4 changes
+For a full preview, use a separate review site or another controlled environment. A GitHub branch alone does not create a separate GitHub Pages website. Do not replace the live site's `index.html` until the release checks are complete.
 
-- **Label colours:** label borders take the polygon colour. Label text uses a darker shade of the same colour, with at least 4.5:1 contrast.
-- **Historical v1.0-rc6.4 note, superseded in v1.1.1:** 21 supplied Wagyl-register candidates were originally added as public points. In v1.1.1, only audited and appropriately scoped records remain public; all 21 source records remain in the internal candidate register for traceability.
-- **Fix:** cultural reference places now draw on the map. In rc6.3 the category was missing from the category list.
-- **Fix:** evidence panels no longer stack or persist after another selection.
-- **Fix:** the polygon fill readout shows the real default (22%).
-- **Data:** cultural reference places now have their language-group (`inside`) values, so group filters and counts include them.
-- **Register CSV:** `noongar_places_candidate_register.csv` holds all 57 records, with new `Alternate_Names`, `Region_Named_In_Source` and `Atlas_ID` columns.
+When the version is ready for publication, GitHub Pages can serve it from the repository's chosen branch and folder under **Settings → Pages**. Test the published address on a phone and a desktop browser. Check the online map, external links and Geoapify settings. The detailed steps are in [PUBLISHING_CHECKLIST.md](PUBLISHING_CHECKLIST.md).
 
-### v1.0-rc6.5 changes
+## Main files
 
-- **Compact header:** reduced from 68 px to 48 px.
-- **Quick views:** All layers, Language groups, ILUAs and Wagyl places. On screens 860 px wide or narrower they are in the ⋯ menu. Any manual layer change, or Restore default layers, clears the quick view.
-- **ILUAs are lines only:** a dark solid casing under a bright dotted line in each ILUA's colour (Yued #FF3D9A, Whadjuk People #FFD60A, Ballardong People #22D3EE, Gnaala Karla Booja #FF7A1A, South West Boojarah #A3E635, Wagyl Kaip & Southern Noongar #C084FC).
-- **Label styles carry the meaning:** language groups in *italic*; ILUAs in **BOLD CAPITALS** in a dark box. A key explains this in the Layers panel and the Language-group key.
-- **"South West Boojarah":** the "#2" was removed everywhere, including `noongar_iluas_official_vertices.csv`. The NNTT register lists the agreement as "South West Boojarah #2"; match records by NNTT ID WI2017/013.
-- **Preferences:** storage key `noongar-atlas-view-v10`; v9 and v8 settings are migrated once.
+| File | What it contains |
+| --- | --- |
+| `index.html` | The interactive Atlas, including its built-in data and map controls. |
+| `noongar-boodja-atlas.jpg` | Decorative header artwork. |
+| `Approved_Cultural_Stories_246.csv` | The approved cultural descriptions and their source links. |
+| `Atlas_Coordinates_Batches_1_and_2_Integrated.xlsx` | The reviewed location workbook and mapping decisions. |
+| `Batch2_92_Map_Integration_Audit.csv` | A record of how the second batch was placed on the map. |
+| `Connected_Stories_49.csv` | Links between wider stories and mapped places. |
+| `austlang_reference_points.csv` | The 1,183 supplied AustLang index records. |
+| `noongar_iluas_official_vertices.csv` | Coordinates for the six settlement agreement boundaries. |
+| `noongar_places_candidate_register.csv` | Research and evidence notes. Some candidates are **not approved for public display**. |
+| `tests/` | Data checks, browser test results and screenshots. |
+| `rollback/index_v1.2.1.html` | The previous Atlas version, kept in case a rollback is needed. |
 
-### v1.0-rc6.6 changes
+The release package also includes `README_RELEASE.md`, `RELEASE_NOTES.md`, `QA_REPORT.md`, `PUBLISHING_CHECKLIST.md`, `LICENSE.md` and `THIRD_PARTY_NOTICES.md`.
 
-- The "About this indicative map" panel is now **About this map and its sources**, in plain English, with links to the key references. Collapsed by default; its text scrolls inside the panel if space is short.
-- The About panel and the Language-group key open one at a time.
-- README: new **Key references** section.
+## Sources
 
-### v1.0-rc6.7 changes
+The Atlas draws on several public sources and the supplied project data.
 
-- **AIATSIS Map of Indigenous Australia** added as further reading in the About panel, the About tab and the README, with AIATSIS's own caution. It is linked, not reproduced, and was not used to draw any area.
-- **Research notebook:** the "you may need to sign in" note was removed; the link is a public share link.
-- **Address and postcode search is switched on** with the origin-restricted Geoapify key. A refused request (for example from a local copy) shows a plain message instead of an HTTP error.
-- **About tab clean-up:** removed four source links for the government map layers deleted in rc6 (DBCA reserves, MINEDEX, hydrography, Ramsar wetlands) and added the four key references. Fixed the broken LICENSE and third-party notice links (they pointed to a misspelt folder); they now open the files on GitHub.
+- **South West Native Title Settlement:** [South West Aboriginal Land and Sea Council](https://www.noongar.org.au/about-settlement-agreement). Background on the Settlement and its six agreements.
+- **Settlement boundaries:** [Landgate, Native Title (ILUA) (LGATE-067)](https://catalogue.data.wa.gov.au/dataset/native-title-ilua-lgate-067). The official ILUA register is maintained by the [National Native Title Tribunal](https://www.nntt.gov.au/).
+- **Language records:** [AIATSIS AustLang](https://aiatsis.gov.au/austlang). These are reference records, not mapped language boundaries.
+- **Further reading:** [AIATSIS Map of Indigenous Australia](https://aiatsis.gov.au/explore/map-indigenous-australia). This map is linked for context. It was **not used to draw** the Atlas's language areas and is not reproduced here.
+- **Research aid:** [Atlas research notebook](https://notebook.google.com/notebook/b07170cd-9173-46c6-889b-3ad53c32249c). This is a working notebook, not an independent source of authority.
 
-### v1.0-rc6.8 changes
+Individual cultural stories include their own public references. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for other data and map providers.
 
-- **Fix: locations could not be clicked on the online map.** A transparent ILUA drawing layer sat above the location markers and caught every click, so clicking a dot selected a bare coordinate instead of the place. Location markers now sit in their own top layer.
-- **Bigger click targets.** Each marker has a 26 px click area (34 px on touch screens), even though the symbol itself is smaller. A click or tap within 16 px (22 px on touch) of a visible location selects that location. Where symbols overlap, the one nearest the pointer is chosen.
-- **Wagyl places quick view** shows its symbols about a third larger.
-- **Marker symbols by category** (shape and colour, so meaning does not rely on colour alone): City / major centre = square; Town / locality = small dot; Natural feature = triangle; Historic / heritage = diamond; Industrial / infrastructure = hexagon; Mine / extractive = cross; Cultural reference place = ring. The symbols appear in the Layers panel, the Places list and the offline map. Hovering a symbol shows its name.
-- **Selected place** is marked with an orange ring that never blocks clicks.
-- **Fix (offline map):** clicking a location symbol on the offline vector map now selects that place.
+A public reference does not automatically mean a cultural account has been approved by the relevant Traditional Owners. The **246 descriptions have been approved for this project's editorial use**, but that is not the same as cultural endorsement. Some older Wagyl candidate records remain in the internal research register because the available evidence was not strong enough for a specific public claim.
 
-### v1.0-rc6.9 changes
+## Licence and cultural care
 
-- **Header artwork.** A small compressed copy (96 × 96 px, about 3 KB) of `noongar-boodja-atlas.jpg` is embedded in `index.html` as the header mark and browser-tab icon, so the single-file approach is kept. The full image stays in the repository for this README and for link previews (`og:image`).
-  - Desktop: the row scrolls sideways (mouse wheel, trackpad or Tab key) with faded edges showing there is more.
-  - Mobile (720 px wide or narrower): the row is a second header line that can be swiped left and right. The quick views were removed from the ⋯ menu.
-- **How quick views and the Layers panel work together** (reviewed and tested for every quick view and every Layers control):
-  - A quick view is a starting point. It sets which layers and categories show, frames the map, and keeps your basemap and opacity settings.
-  - The Layers panel always shows the real state. After any quick view, every tick box matches what is on the map.
-  - Changing a layer, ILUA, category or filter un-highlights the quick view but keeps everything else. Changing opacity or basemap keeps the quick view highlighted.
-  - **Historical v1.0-rc6.4 note, superseded in v1.1.1:** the former “Wagyl register only” filter was replaced by an evidence-based **Wagyl-associated** quick view. It shows only records with an explicit, attributable association.
-  - The Places tab list now follows the quick view, and has a new "Wagyl" filter chip.
-  - Share links now include the quick view (`?view=towns`) or the Wagyl filter (`?filter=wagyl`).
-  - When only one or two categories are on, all their locations show at every zoom level. The zoom-based thinning still applies when three or more categories are on.
-- **Restore default layers** now also clears the Wagyl filter and the Places tab "Wagyl" chip.
+The project's [LICENSE.md](LICENSE.md) sets out **proposed** terms for material the Atlas project owns or is allowed to license:
 
-### v1.0-rc6.10 changes
+- Noncommercial use of original code under **PolyForm Noncommercial 1.0.0**.
+- Noncommercial sharing and adaptation of original text and protected compilations under **CC BY-NC 4.0**.
+- Additional permission for eligible Indigenous-controlled organisations to use Atlas-owned material in their own work, including revenue-generating activities.
 
-- **First-load defaults:** the Atlas opens with the **ILUAs** quick view selected and the **Atlas Explorer closed**, so the map uses the full width.
-  - Selecting a place, a language group or a map point, or pressing Ctrl+K / ⌘K, opens the Explorer automatically so the result or search box is visible. The ☰ Explorer button opens it at any time.
-  - Shared links that select a place, group or coordinate open with the Explorer showing the result. Links with `?view=` open that quick view instead of ILUAs.
-  - Returning visitors keep their last saved layer settings. The Explorer always starts closed.
-  - On mobile the Explorer already starts as a collapsed bottom sheet; that is unchanged.
-  - The offline map cannot draw ILUAs, so it opens with All layers instead.
-- **Restore default layers** now returns to the same first-load view (ILUAs quick view, default opacities, Australian topographic basemap).
+These terms still need rights and legal review before public release. In particular, the original owner and reuse rights for the supplied language-area shapefiles need to be confirmed. Third-party maps, geographic data, software and cultural material keep their own terms. The Atlas cannot grant rights it does not hold.
 
+The header artwork was made with an AI image tool. It is decorative, not Aboriginal artwork or a map of cultural sites. Check the relevant permissions before reusing it elsewhere.
 
-## v1.1.1 governance and evidence revision (25 November 2026)
+## Before publishing
 
-This release responds to cultural-governance feedback and a record-by-record source audit.
+**This v1.3.0 package is a review build. It has not changed the live website.** The included tests passed for the data and for desktop and mobile use of the built-in fallback map. They did not test live map tiles, online address lookup or every external source link.
 
-- Language-group areas are explicitly described and styled as **indicative areas**, not fixed cultural boundaries. They must not be used to determine Traditional Ownership, cultural authority, who can speak for Country, heritage responsibility or legal rights.
-- The public layer is renamed **Cultural reference places**. It is a selected, incomplete set; omission does not imply a lack of cultural significance.
-- Public records distinguish geographic identification, documented cultural significance and an explicit Wagyl/Waugal/Waggal/Woggle/Warrgul association.
-- Unsupported supplied-register records are retained in the internal CSV for research history but excluded from the public Atlas.
-- WAG-011 is reframed as **Mandurah estuary and connected waterways**, preserving Franklyn Nannup’s source terms “female Waggal” and “Woggles Whiskers” and avoiding an unsupported point-specific boundary.
-- WAG-012 is merged into WAG-011 and is not displayed separately.
-- WAG-004 and WAG-013 remain public as cultural reference places without a place-specific Wagyl claim.
-- The decorative header artwork is identified as AI-generated and not Aboriginal artwork, a cultural map, or a depiction of actual boundaries or sites.
+Before publishing, the project needs to:
 
-Source strength does not equal cultural approval. Formal cultural authority and review remain separate questions.
+1. Confirm cultural review, source attribution and the rights to publish and reuse each dataset.
+2. Check public reference markers where the exact place or label is uncertain. Do not replace them with sensitive site coordinates.
+3. Check that the public links support the claims in the stories.
+4. Test the full map, search, links and mobile layout on a separate review website or other suitable preview environment.
+5. Complete the [publishing checklist](PUBLISHING_CHECKLIST.md) before changing the live site.
 
+A public preview is still a form of publication. Use an appropriate review environment until cultural and rights checks are complete. Keep `rollback/index_v1.2.1.html` available in case the new version needs to be withdrawn.
 
-## v1.1.1 plain-English update (25 November 2026)
-
-- Rewrites public instructions, map notes and cultural-place details in shorter, simpler English.
-- Keeps detailed audit information in the downloadable register instead of crowding the map.
-- Renames evidence-panel fields so ordinary users can understand them.
-- Removes all Industry and Mines records, layers and quick views from the public Atlas.
-- Keeps the agreed cultural-governance and source controls from v1.1.0.
+The Atlas is a work in progress. It is intended to support learning, not replace the knowledge, authority or advice of Noongar Traditional Owners and communities.
